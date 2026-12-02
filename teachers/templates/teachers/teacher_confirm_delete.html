@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Supprimer {{ teacher }} ?</h1>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Confirmer</button>
+    <a href="{% url 'teachers:list' %}">Annuler</a>
+</form>
+{% endblock %}

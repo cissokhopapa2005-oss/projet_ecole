@@ -8,7 +8,9 @@
             <p class="eyebrow">Gestion scolaire</p>
             <h1>Liste des étudiants</h1>
         </div>
-        <a class="button" href="{% url 'students:create' %}">+ Inscrire un étudiant</a>
+        {% if perms.students.add_student %}
+            <a class="button" href="{% url 'students:create' %}">+ Inscrire un étudiant</a>
+        {% endif %}
     </div>
     <form class="search-bar" method="get">
         <input type="text" name="q" value="{{ query }}" placeholder="Nom ou prénom">

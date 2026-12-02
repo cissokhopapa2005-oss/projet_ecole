@@ -15,8 +15,12 @@
     <aside class="card" style="padding:20px;height:max-content;">
         <p class="eyebrow">Actions</p>
         <div class="actions" style="flex-direction:column;align-items:stretch;">
-            <a class="button" href="{% url 'students:update' student.id %}">Modifier</a>
-            <a class="button btn-danger" href="{% url 'students:delete' student.id %}">Supprimer</a>
+            {% if perms.students.change_student %}
+                <a class="button" href="{% url 'students:update' student.id %}">Modifier</a>
+            {% endif %}
+            {% if perms.students.delete_student %}
+                <a class="button btn-danger" href="{% url 'students:delete' student.id %}">Supprimer</a>
+            {% endif %}
         </div>
     </aside>
 </div>

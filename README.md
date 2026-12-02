@@ -19,7 +19,7 @@ Application web développée avec Django pour la consultation, la gestion et la 
 - TP4 : Formulaires, opérations CRUD et gestion des étudiants.
 - TP5 : Modifications et sécurisation de l'application.
 
-**État d'avancement :** TP1 à TP4 réalisés. TP5 en cours de réalisation.
+**État d'avancement :** TP1 à TP5 réalisés.
 
 ## Prérequis
 
@@ -57,10 +57,44 @@ Ouvrir ensuite http://127.0.0.1:8000/.
 - `/` : accueil avec le nombre d'étudiants.
 - `/about/` : présentation.
 - `/students/` : liste et recherche des étudiants.
+- `/students/new/` : création d'un étudiant.
 - `/students/<id>/` : fiche d'un étudiant.
+- `/students/<id>/edit/` : modification d'un étudiant.
+- `/students/<id>/delete/` : confirmation puis suppression d'un étudiant.
 - `/students/classe/<classe>/` : étudiants d'une classe.
 - `/teachers/` : liste des enseignants.
+- `/teachers/new/` : ajout d'un enseignant.
+- `/teachers/<id>/edit/` : modification d'un enseignant.
+- `/teachers/<id>/delete/` : confirmation puis suppression d'un enseignant.
+- `/accounts/login/` : connexion.
+- `/accounts/logout/` : déconnexion par requête POST.
 - `/admin/` : administration Django.
+
+## Authentification et permissions
+
+Les pages d'accueil, étudiants et enseignants nécessitent une connexion. La page `/about/`
+reste publique. La déconnexion se fait par POST depuis le menu.
+
+Les groupes Django disposent des permissions suivantes :
+
+| Groupe | Étudiants | Enseignants |
+| --- | --- | --- |
+| `CONSULTATION` | Consulter | Consulter |
+| `ENSEIGNANTS` | Consulter, créer, modifier | Consulter, créer, modifier |
+| `DIRECTION` | Consulter, créer, modifier, supprimer | Consulter, créer, modifier, supprimer |
+
+Les vues vérifient ces permissions côté serveur ; les actions non autorisées sont également
+masquées dans l'interface. Les adresses email des enseignants doivent utiliser le domaine
+`@isepat.edu.sn`.
+
+Créez les comptes utilisateurs et affectez-les à leur groupe depuis `/admin/`.
+
+## Vérification
+
+```powershell
+python manage.py check
+python manage.py test
+```
 
 ## Gestion du code source
 
