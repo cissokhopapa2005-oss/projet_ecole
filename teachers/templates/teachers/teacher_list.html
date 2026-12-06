@@ -6,16 +6,30 @@
         <p class="eyebrow">Équipe pédagogique</p>
         <h1>Enseignants</h1>
     </div>
-    <a class="button" href="{% url 'teachers:create' %}">+ Ajouter un enseignant</a>
+    {% if perms.teachers.add_teacher %}
+        <a class="button" href="{% url 'teachers:create' %}">+ Ajouter un enseignant</a>
+    {% endif %}
 </div>
 <p class="eyebrow">{{ teachers|length }} enseignant{{ teachers|length|pluralize }}</p>
 <div class="table-wrap">
     <table>
-        <thead><tr><th>Prénom</th><th>Nom</th><th>Matière</th></tr></thead>
+        <thead><tr><th>Prénom</th><th>Nom</th><th>Matière</th><th>Actions</th></tr></thead>
         <tbody>
         {% for teacher in teachers %}
-            <tr><td>{{ teacher.first_name }}</td><td>{{ teacher.last_name|upper }}</td><td><span class="badge">{{ teacher.subject }}</span></td></tr>
-        {% empty %}<tr><td colspan="3">Aucun enseignant enregistré.</td></tr>{% endfor %}
+            <tr>
+                <td>{{ teacher.first_name }}</td>
+                <td>{{ teacher.last_name|upper }}</td>
+                <td><span class="badge">{{ teacher.subject }}</span></td>
+                <td>
+                    {% if perms.teachers.change_teacher %}
+                        <a href="{% url 'teachers:update' teacher.id %}">Modifier</a>
+                    {% endif %}
+                    {% if perms.teachers.delete_teacher %}
+                        <a href="{% url 'teachers:delete' teacher.id %}">Supprimer</a>
+                    {% endif %}
+                </td>
+            </tr>
+        {% empty %}<tr><td colspan="4">Aucun enseignant enregistré.</td></tr>{% endfor %}
         </tbody>
     </table>
 </div>
