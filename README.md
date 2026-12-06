@@ -23,7 +23,7 @@ Application web développée avec Django pour la consultation, la gestion et la 
 
 ## Prérequis
 
-- Python 3.10 ou supérieur
+- Python 3.12 ou supérieur
 - pip
 - Django
 
@@ -47,10 +47,32 @@ python manage.py createsuperuser
 ## Lancer le serveur
 
 ```powershell
+# Facultatif : activer le mode debug uniquement en local.
+$env:DJANGO_DEBUG = "True"
 python manage.py runserver
 ```
 
 Ouvrir ensuite http://127.0.0.1:8000/.
+
+En local, SQLite reste la base par défaut et n'est pas remplacée par la base
+de production. Si `DJANGO_SECRET_KEY` n'est pas définie, Django génère une clé
+aléatoire pour ce processus; les sessions locales seront invalidées au prochain
+redémarrage. Pour les conserver, définissez une clé locale dans l'environnement
+du terminal. Ne réutilisez pas la clé de production.
+
+## Déploiement Vercel
+
+Le projet de production est `projet-ecole-48t2` et son domaine officiel est
+`https://projet-ecole-48t2.vercel.app/`. Vercel utilise Python 3.12, indiqué
+dans `.python-version`.
+
+La production et les déploiements Vercel utilisent PostgreSQL via `DATABASE_URL`.
+La base SQLite reste réservée au développement local. La clé `DJANGO_SECRET_KEY`
+est une variable secrète Vercel; `DJANGO_ENV` vaut `production` en production et
+`DJANGO_DEBUG` reste désactivée. Ne placez aucune valeur secrète dans Git.
+
+Vercel collecte les fichiers statiques Django avec `STATIC_ROOT` et les sert
+depuis son CDN.
 
 ## URLs disponibles
 
